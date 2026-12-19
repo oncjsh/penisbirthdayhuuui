@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="format-detection" content="telephone=no">
-<title>Для Фатимы - с днём рождения</title>
+<title>Фатиме — 15 лет · 20 декабря</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
@@ -17,8 +17,12 @@
 html,body{width:100%;height:100%;height:100dvh;height:var(--app-height,100dvh);min-height:100%;overflow:hidden;background:var(--ink);color:var(--cream);font-family:Manrope,system-ui,sans-serif}
 body{isolation:isolate;overscroll-behavior:none;-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 canvas.stage{position:fixed;inset:0;width:100%;height:100%;height:var(--app-height,100dvh);display:block;z-index:0;touch-action:pan-y}
+/* Тонкое зерно добавляет живую плёночную фактуру и убирает стерильность фона. */
+body::before{content:"";position:fixed;inset:0;z-index:2;pointer-events:none;opacity:.13;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.32'/%3E%3C/svg%3E");mix-blend-mode:screen}
 .vignette{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 34% 48%,transparent 22%,rgba(12,2,10,.2) 65%,rgba(7,1,7,.7) 100%)}
 body.opened .vignette{background:linear-gradient(90deg,transparent 0%,rgba(10,2,9,.04) 48%,rgba(10,2,9,.56) 100%),radial-gradient(ellipse at 32% 46%,transparent 25%,rgba(7,1,7,.55) 100%)}
+body.opened::after{content:"";position:fixed;inset:-12%;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 28% 42%,rgba(255,154,197,.105),transparent 34%),radial-gradient(ellipse at 72% 18%,rgba(255,218,180,.055),transparent 30%);filter:blur(28px);animation:ambientBreath 9s ease-in-out infinite alternate}
+@keyframes ambientBreath{from{transform:scale(.97);opacity:.55}to{transform:scale(1.04);opacity:1}}
 .curtain{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:calc(24px + var(--safe-t)) 22px calc(24px + var(--safe-b));background:radial-gradient(ellipse at 50% 48%,rgba(48,12,39,.2),rgba(8,2,9,.62));transition:opacity 1s cubic-bezier(.22,1,.36,1),visibility 1s,transform 1s cubic-bezier(.22,1,.36,1)}
 .curtain.hidden{opacity:0;visibility:hidden;transform:scale(1.035);pointer-events:none}
 .curtain-kicker{font-size:10px;letter-spacing:.38em;text-transform:uppercase;color:var(--gold);margin-bottom:12px;text-shadow:0 0 24px #ff8cbe}
@@ -34,7 +38,7 @@ body.opened .vignette{background:linear-gradient(90deg,transparent 0%,rgba(10,2,
 .letter-copy{font-size:clamp(13px,1.25vw,16px);line-height:1.85;font-weight:400;color:rgba(255,244,249,.91);letter-spacing:.005em}
 .letter-copy .sweet{color:#ffd0e5;font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:1.23em}
 .letter-sign{font:italic 20px "Cormorant Garamond",Georgia,serif;color:#ffd3e6;margin-top:18px}
-.letter-meta{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,221,236,.56);margin-top:22px}
+.letter-meta{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,221,236,.72);margin-top:22px;text-shadow:0 0 16px rgba(255,139,190,.25)}
 .reveal{opacity:0;transform:translateY(10px);transition:opacity .9s,transform .9s}
 .letter-wrap.shown .reveal{opacity:1;transform:translateY(0)}
 .letter-wrap.shown .d1{transition-delay:1.65s}.letter-wrap.shown .d2{transition-delay:1.95s}.letter-wrap.shown .d3{transition-delay:2.25s}
@@ -55,19 +59,89 @@ body.opened .vignette{background:linear-gradient(90deg,transparent 0%,rgba(10,2,
  .sound-btn{top:8px;right:10px}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}}
+
+/* Версия 4: более живой кинематографичный фон и заметная реакция на прикосновения. */
+.scene-atmosphere{
+ position:fixed;inset:-8%;z-index:2;pointer-events:none;overflow:hidden;
+ background:
+  radial-gradient(ellipse at 18% 22%,rgba(255,111,177,.27),transparent 30%),
+  radial-gradient(ellipse at 83% 18%,rgba(255,196,218,.19),transparent 25%),
+  radial-gradient(ellipse at 68% 82%,rgba(154,49,111,.23),transparent 32%),
+  radial-gradient(ellipse at 38% 72%,rgba(255,148,190,.12),transparent 28%);
+ mix-blend-mode:screen;opacity:.92;filter:saturate(1.16);
+ animation:velvetDrift 18s ease-in-out infinite alternate;
+}
+.scene-atmosphere:before,.scene-atmosphere:after{
+ content:"";position:absolute;inset:-10%;pointer-events:none;
+}
+.scene-atmosphere:before{
+ background:
+  radial-gradient(ellipse at 15% 50%,rgba(255,221,235,.10),transparent 2.5%),
+  radial-gradient(ellipse at 77% 33%,rgba(255,229,238,.12),transparent 3%),
+  radial-gradient(ellipse at 58% 72%,rgba(255,188,216,.10),transparent 2.2%),
+  radial-gradient(ellipse at 31% 15%,rgba(255,232,241,.09),transparent 2.4%),
+  radial-gradient(ellipse at 91% 68%,rgba(255,204,226,.10),transparent 2.8%);
+ filter:blur(2px);animation:bokehFloat 13s ease-in-out infinite alternate;
+}
+.scene-atmosphere:after{
+ background:linear-gradient(112deg,transparent 25%,rgba(255,220,236,.045) 42%,transparent 55%);
+ transform:translateX(-35%);animation:silkSweep 15s ease-in-out infinite;
+}
+.petal-layer{position:fixed;inset:0;z-index:4;overflow:hidden;pointer-events:none}
+.petal{
+ position:absolute;top:-8vh;left:var(--x);width:var(--w);height:calc(var(--w)*1.48);
+ border-radius:100% 0 100% 0;
+ background:linear-gradient(145deg,rgba(255,235,243,.94),rgba(255,133,185,.63) 54%,rgba(191,63,125,.34));
+ box-shadow:0 0 18px rgba(255,156,199,.18),inset 2px 2px 5px rgba(255,255,255,.55);
+ opacity:0;transform:rotate(var(--r));
+ animation:petalFall var(--dur) linear var(--delay) infinite;
+}
+@keyframes petalFall{
+ 0%{opacity:0;transform:translate3d(0,-8vh,0) rotate(var(--r)) scale(.72)}
+ 10%{opacity:var(--op)}
+ 82%{opacity:var(--op)}
+ 100%{opacity:0;transform:translate3d(var(--drift),112vh,0) rotate(calc(var(--r) + 540deg)) scale(1.08)}
+}
+@keyframes velvetDrift{from{transform:translate3d(-1.5%,.5%,0) scale(1)}to{transform:translate3d(1.5%,-1%,0) scale(1.06)}}
+@keyframes bokehFloat{from{transform:translate3d(-1%,1%,0) scale(.96);opacity:.55}to{transform:translate3d(1%,-1%,0) scale(1.08);opacity:1}}
+@keyframes silkSweep{0%,100%{transform:translateX(-45%) rotate(-7deg);opacity:0}35%,65%{opacity:1}50%{transform:translateX(45%) rotate(-7deg)}}
+body.wish-burst .scene-atmosphere{filter:saturate(1.45) brightness(1.22);transition:filter .25s}
+body.wish-burst .vignette{box-shadow:inset 0 0 100px rgba(255,139,193,.2);transition:box-shadow .3s}
+.wish-toast{
+ position:fixed;z-index:12;left:50%;top:calc(18px + var(--safe-t));transform:translate(-50%,-12px);
+ padding:10px 17px;border:1px solid rgba(255,222,238,.35);border-radius:999px;
+ background:rgba(48,12,39,.48);color:#fff3f8;font:italic 18px "Cormorant Garamond",Georgia,serif;
+ letter-spacing:.04em;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+ box-shadow:0 8px 30px rgba(0,0,0,.2),0 0 24px rgba(255,128,184,.16);
+ opacity:0;pointer-events:none;transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.2,1);
+}
+.wish-toast.show{opacity:1;transform:translate(-50%,0)}
+@media (orientation:portrait){
+ .scene-atmosphere{background:
+  radial-gradient(ellipse at 50% 20%,rgba(255,111,177,.26),transparent 35%),
+  radial-gradient(ellipse at 8% 62%,rgba(255,196,218,.13),transparent 27%),
+  radial-gradient(ellipse at 90% 78%,rgba(154,49,111,.20),transparent 30%)}
+ .wish-toast{top:calc(12px + var(--safe-t));font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){
+ .scene-atmosphere,.scene-atmosphere:before,.scene-atmosphere:after,.petal{animation:none!important}
+}
+
 /* Safari iOS: учитываем safe-area, динамическую высоту адресной строки и системный рендеринг */
 @supports (-webkit-touch-callout:none){
  html,body{height:var(--app-height,100dvh);min-height:0}
  .curtain{padding-top:calc(22px + env(safe-area-inset-top,0px));padding-bottom:calc(22px + env(safe-area-inset-bottom,0px))}
  .letter-card,.sound-btn,.open-btn{ -webkit-backdrop-filter:blur(18px) saturate(125%); }
  .letter-card{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
- button{touch-action:manipulation}
+ button{touch-action:manipulation;-webkit-appearance:none;appearance:none}
 }
 </style>
 </head>
 <body>
 <canvas class="stage" data-role="stage" aria-label="Анимированная праздничная сцена с тортом, розовыми лилиями, свечами и цифрой 15"></canvas>
+<div class="scene-atmosphere" aria-hidden="true"></div>
 <div class="vignette"></div>
+<div class="petal-layer" data-role="petals" aria-hidden="true"></div>
 <section class="curtain" data-role="curtain">
   <div class="curtain-kicker">маленькое чудо сегодня</div>
   <div class="curtain-name">Фатима</div>
@@ -77,14 +151,14 @@ body.opened .vignette{background:linear-gradient(90deg,transparent 0%,rgba(10,2,
 <main class="letter-wrap" data-role="letter">
   <article class="letter-card">
     <div class="letter-eyebrow reveal d1">20 декабря · твой день</div>
-    <h1 class="letter-title reveal d1">С днём рождения,<br>солнышко</h1>
+    <h1 class="letter-title reveal d1">С днём рождения,<br>моя хорошая</h1>
     <p class="letter-copy reveal d2">
-      Моя хорошая, с твоими <span class="sweet">15</span> ♡
-      Пусть впереди будет побольше счастливых дней, искреннего смеха и моментов, которые захочется запомнить.
-      Я очень тебя люблю, моя родная. Даже если сейчас мы не рядом, ты всё равно в моём сердце.
+      Ну вот тебе и <span class="sweet">15</span>, моя хорошая ♡
+      Пусть этот год будет к тебе добрым. Побольше смеха до слёз, тёплых вечеров, приятных мелочей и людей, рядом с которыми тебе спокойно.
+      Я очень тебя люблю. И для меня ты правда самая прекрасная девочка.
     </p>
     <p class="letter-sign reveal d3">Крепко-крепко обнимаю ♡</p>
-    <div class="letter-meta reveal d3">и ещё на один шаг ближе к нашей мечте</div>
+    <div class="letter-meta reveal d3">коснись тортика и загадай желание ♡</div>
   </article>
 </main>
 <button class="sound-btn muted" type="button" aria-label="Включить или выключить музыку" title="Музыка">
@@ -93,6 +167,7 @@ body.opened .vignette{background:linear-gradient(90deg,transparent 0%,rgba(10,2,
   </svg>
 </button>
 <audio id="birthday-music" preload="auto" loop playsinline webkit-playsinline></audio>
+<div class="wish-toast" data-role="wish-toast" aria-live="polite">загадай самое заветное желание ♡</div>
 <script>
 (() => {
   const isAppleMobile = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
@@ -1132,17 +1207,28 @@ body.opened .vignette{background:linear-gradient(90deg,transparent 0%,rgba(10,2,
         if (!state.dragging) return;
         state.dragging = false;
         const now = performance.now();
-        if (now - state.downTime < 260) {
-          /* Двойное касание аккуратно перезапускает плавное расцветание */
-          if (state.opened && now - state.lastTapTime < 340) {
-            state.reveal = 0.0;
-            state.wishBoost = 0.9;
-          } else {
-            state.wishBoost = 1.0;
+        if (now - state.downTime < 260 && state.opened) {
+          const px = e.clientX / Math.max(1, view.w);
+          const py = e.clientY / Math.max(1, view.h);
+          /* Большая мягкая зона вокруг торта учитывает и альбомный, и вертикальный экран. */
+          const cakeX = view.portrait ? 0.50 : 0.33;
+          const inCake = Math.abs(px - cakeX) < (view.portrait ? 0.49 : 0.31) &&
+                         py > (view.portrait ? 0.035 : 0.12) &&
+                         py < (view.portrait ? 0.70 : 0.91);
+          if (inCake) {
+            state.wishBoost = Math.min(1.8, state.wishBoost + 0.72);
+            spawnSparks(e.clientX, e.clientY, 58);
             sound.playSparkChime();
+            /* Повторные касания усиливают сияние свечей и праздничный блеск. */
+            if (now - state.lastTapTime < 1100) {
+              state.wishBoost = 1.8;
+              spawnSparks(e.clientX, e.clientY, 34);
+            }
+          } else {
+            state.wishBoost = Math.max(state.wishBoost, 0.45);
+            spawnSparks(e.clientX, e.clientY, 18);
           }
           state.lastTapTime = now;
-          spawnSparks(e.clientX, e.clientY, 26);
         }
       }, { passive: true });
 
@@ -1171,7 +1257,7 @@ body.opened .vignette{background:linear-gradient(90deg,transparent 0%,rgba(10,2,
         const ctx = canvas.getContext("2d", { alpha: false });
         if (!ctx) return;
         function resize2D() {
-          view.dpr = Math.min(window.devicePixelRatio || 1, isAppleMobile ? 1.6 : 2);
+          view.dpr = Math.min(window.devicePixelRatio || 1, isAppleMobile ? 1.9 : 2.25);
           view.w = Math.max(1, window.visualViewport ? window.visualViewport.width : window.innerWidth);
           view.h = Math.max(1, window.visualViewport ? window.visualViewport.height : window.innerHeight);
           view.portrait = view.h > view.w * 1.05;
@@ -1834,7 +1920,7 @@ body.opened .vignette{background:linear-gradient(90deg,transparent 0%,rgba(10,2,
       let useBloom = true;
 
       function resize() {
-        view.dpr = Math.min(window.devicePixelRatio || 1, isAppleMobile ? 1.6 : 2);
+        view.dpr = Math.min(window.devicePixelRatio || 1, isAppleMobile ? 1.9 : 2.25);
         view.w = Math.max(1, window.visualViewport ? window.visualViewport.width : window.innerWidth);
         view.h = Math.max(1, window.visualViewport ? window.visualViewport.height : window.innerHeight);
         view.portrait = view.h > view.w * 1.05;
@@ -2127,5 +2213,65 @@ body.opened .vignette{background:linear-gradient(90deg,transparent 0%,rgba(10,2,
       }
     })();
 </script>
+
+<script>
+(() => {
+  const layer = document.querySelector('[data-role="petals"]');
+  const toast = document.querySelector('[data-role="wish-toast"]');
+  if (!layer || !toast) return;
+  // Individually delayed petals create a slow, irregular fall rather than a tiled effect.
+  for (let i = 0; i < 22; i++) {
+    const petal = document.createElement('i');
+    petal.className = 'petal';
+    petal.style.setProperty('--x', (Math.random() * 100).toFixed(2) + '%');
+    petal.style.setProperty('--w', (7 + Math.random() * 13).toFixed(1) + 'px');
+    petal.style.setProperty('--r', (Math.random() * 360).toFixed(0) + 'deg');
+    petal.style.setProperty('--dur', (13 + Math.random() * 15).toFixed(1) + 's');
+    petal.style.setProperty('--delay', (-Math.random() * 25).toFixed(1) + 's');
+    petal.style.setProperty('--drift', ((Math.random() - .5) * 28).toFixed(1) + 'vw');
+    petal.style.setProperty('--op', (.22 + Math.random() * .42).toFixed(2));
+    layer.appendChild(petal);
+  }
+  let toastTimer;
+  let tapCount = 0;
+  const canvas = document.querySelector('canvas.stage');
+  function wish(x, y) {
+    tapCount++;
+    document.body.classList.remove('wish-burst');
+    void document.body.offsetWidth;
+    document.body.classList.add('wish-burst');
+    clearTimeout(toastTimer);
+    toast.textContent = tapCount % 3 === 0 ? 'ещё одно желание - пусть сбудется ♡' :
+      tapCount % 3 === 1 ? 'загадай самое заветное желание ♡' : 'пусть этот день будет волшебным ♡';
+    toast.classList.add('show');
+    toastTimer = setTimeout(() => {
+      toast.classList.remove('show');
+      document.body.classList.remove('wish-burst');
+    }, 1900);
+    // A soft local bloom makes each touch feel acknowledged even without WebGL particles.
+    const bloom = document.createElement('span');
+    bloom.style.cssText = `position:fixed;left:${x}px;top:${y}px;width:12px;height:12px;border-radius:50%;z-index:5;pointer-events:none;background:rgba(255,220,239,.9);box-shadow:0 0 0 0 rgba(255,143,194,.45);transform:translate(-50%,-50%);animation:wishBloom .85s ease-out forwards`;
+    layer.appendChild(bloom);
+    setTimeout(() => bloom.remove(), 900);
+  }
+  const style = document.createElement('style');
+  style.textContent = '@keyframes wishBloom{to{width:150px;height:150px;opacity:0;box-shadow:0 0 0 24px rgba(255,143,194,0)}}';
+  document.head.appendChild(style);
+  if (canvas) {
+    canvas.addEventListener('pointerup', e => {
+      if (!document.body.classList.contains('opened')) return;
+      const r = canvas.getBoundingClientRect();
+      const px = (e.clientX-r.left)/r.width;
+      const py = (e.clientY-r.top)/r.height;
+      const portrait = innerHeight > innerWidth;
+      const cx = portrait ? .5 : .33;
+      const insideCake = Math.abs(px-cx) < (portrait ? .43 : .29) &&
+        py > (portrait ? .05 : .12) && py < (portrait ? .73 : .91);
+      if (insideCake) wish(e.clientX, e.clientY);
+    }, {passive:true});
+  }
+})();
+</script>
+
 </body>
 </html>
